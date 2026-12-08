@@ -96,9 +96,9 @@ RUN case "$(apk --print-arch)" in \
 # SUPERVISOR_TOKEN on its own. Pinned by the SHA-256 GitHub publishes.
 # The amd64 release is built natively with cgo and links glibc's libc.so.6
 # (arm64 is cross-compiled and static), so amd64 needs gcompat on musl.
-ARG HAB_VERSION=1.10.0
-ARG HAB_SHA256_AMD64=2d2c0529f61f1e6bd8759f1cdf0ece153c04f51b7eee0e6def28ad6bbac8bca0
-ARG HAB_SHA256_AARCH64=719c61fb3b0c7a8295a61113b4730f251b3c3fa5c833c5bab64e8865e3af5b90
+ARG HAB_VERSION=1.12.0
+ARG HAB_SHA256_AMD64=cf8de3d6a9a50b50f09eaa6f7e84e77d0bb1ee4c1b023f2284ee5720acbdc3bf
+ARG HAB_SHA256_AARCH64=27fd97226e720ccec507ad46659932dcec8e8cd75fc102b2f21146cd45f6c8c8
 RUN case "$(apk --print-arch)" in \
         x86_64)  arch=amd64; sha="${HAB_SHA256_AMD64}"; apk add --no-cache gcompat ;; \
         aarch64) arch=arm64; sha="${HAB_SHA256_AARCH64}" ;; \
